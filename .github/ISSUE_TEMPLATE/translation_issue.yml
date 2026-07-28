@@ -1,0 +1,121 @@
+name: "Translation issue / 文本问题"
+description: "Wrong, awkward, inconsistent or untranslated text. 译文错误、别扭、不统一或漏翻。"
+title: "[Text] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the translation!
+        感谢你的反馈！
+
+        **Please search the [existing issues](https://github.com/YuriYuriLove/NLPPCHN/issues?q=is%3Aissue)
+        first**, including closed ones.
+        **请先搜索一下[已有的 issue](https://github.com/YuriYuriLove/NLPPCHN/issues?q=is%3Aissue)**（包括已关闭的）。
+
+        **Please report one line (or one closely related group of lines) per issue.**
+        **请尽量一个问题开一个 issue**，二十条挤在一个帖子里很难逐条跟进。
+
+        A photo of the screen is the single most useful thing you can attach — it identifies the
+        exact string better than any description.
+        **附上一张照片/截图最有帮助**，比任何文字描述都更容易定位到具体那一句。
+
+  - type: input
+    id: version
+    attributes:
+      label: "Patch version / 补丁版本"
+      description: "Shown on the title screen. 见标题画面版本号。"
+      placeholder: "v2.2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Type of issue / 问题类型"
+      options:
+        - "Mistranslation — the meaning is wrong / 错译：意思不对"
+        - "Wrong person or direction — you/I/he mixed up / 人称或方向错：你我他搞反了"
+        - "Name, nickname or form of address / 人名、昵称或称呼问题"
+        - "Inconsistent term — same thing named differently elsewhere / 术语不统一"
+        - "Awkward or unnatural Chinese / 中文别扭、不通顺"
+        - "Typo or wrong character / 错别字"
+        - "Still in Japanese — not translated / 漏翻：仍是日文"
+        - "Other / 其他"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: route
+    attributes:
+      label: "Route / 路线"
+      options:
+        - "Common route / 共通篇"
+        - "Manaka 高嶺爱花"
+        - "Rinko 小早川凛子"
+        - "Nene 姐崎宁宁"
+        - "System text, menus, UI / 系统文本、菜单、界面"
+        - "Phone mail / 手机邮件"
+        - "Minigame / 小游戏"
+        - "Not sure / 不确定"
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: "Where does it appear? / 出现位置"
+      description: |
+        Roughly where in the game: which scene, event, screen or menu, and roughly how far into
+        the story. 大致位置：哪个场景／事件／界面／菜单，剧情大概进行到什么阶段。
+      placeholder: |
+        e.g. Rinko route, first date at the aquarium, right after choosing "let's go"
+        例：凛子线，水族馆第一次约会，选择「走吧」之后的那句
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current Chinese text / 目前的中文"
+      description: "Copy it as exactly as you can. 尽量一字不差地抄下来。"
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: japanese
+    attributes:
+      label: "Japanese original (if you know it) / 日文原文（如果知道）"
+      description: "Optional, but very helpful. 可选，但非常有帮助。"
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "What it should say / 你认为应该怎么译"
+      description: |
+        A concrete suggestion, or just an explanation of what is wrong if you are not sure of the
+        wording. 给出具体建议即可；不确定怎么改的话，说明哪里不对也行。
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot or photo / 截图或照片"
+      description: "Drag the image into this box. 把图片拖进这个框里即可。"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform / 运行平台"
+      options:
+        - "3DS console (Luma3DS) / 实机"
+        - "Emulator / 模拟器"
+    validations:
+      required: false
