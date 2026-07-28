@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Installation help / 安装问题"
+    url: https://github.com/YuriYuriLove/NLPPCHN#faq
+    about: "Game still in Japanese, patch not loading, save questions — check the README FAQ first. 游戏仍是日文、补丁没生效、存档相关问题，请先看 README 的 FAQ。"
+  - name: "Known issues / 已知问题"
+    url: https://github.com/YuriYuriLove/NLPPCHN#known-issues
+    about: "Issues that are already tracked. 已有的正在解决的问题。"
