@@ -1,0 +1,93 @@
+name: "Bug report / 程序或显示问题"
+description: "Crash, freeze, garbled or overflowing text, broken image, anything that misbehaves. 崩溃、卡死、乱码、文字溢出、图片异常等。"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please search the [existing issues](https://github.com/YuriYuriLove/NLPPCHN/issues?q=is%3Aissue)
+        first**, including closed ones. If your problem is already reported, add your screenshot
+        or a 👍 to that issue rather than opening a new one.
+        **请先搜索一下[已有的 issue](https://github.com/YuriYuriLove/NLPPCHN/issues?q=is%3Aissue)**
+        （包括已关闭的）。如果已经有人报过，请在原帖里补充截图或点个 👍，不必新开。
+
+  - type: input
+    id: version
+    attributes:
+      label: "Patch version / 补丁版本"
+      description: "Shown on the title screen. 见标题画面版本号。"
+      placeholder: "v2.2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind of problem? / 问题类型"
+      options:
+        - "Text overflows its box or is cut off / 文字超出边框或被截断"
+        - "Garbled text, wrong characters, misaligned entries / 乱码、串行、错字符"
+        - "A character displays as a different character / 某个字显示成了别的字"
+        - "Missing text — the box is empty / 文本空白、没有内容"
+        - "Image or UI graphic is wrong or untranslated / 图片或界面素材异常、未汉化"
+        - "Crash or freeze / 崩溃或卡死"
+        - "Game does not load the patch at all / 补丁完全没生效"
+        - "Other / 其他"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform / 运行平台"
+      options:
+        - "3DS / 2DS console with Luma3DS / 实机 + Luma3DS"
+        - "Azahar / Citra-derived emulator / 模拟器"
+        - "Other / 其他"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How to get there / 复现步骤"
+      description: |
+        Where in the game it happens, and what you did to reach it.
+        在游戏的什么位置、怎么操作会出现这个问题。
+      placeholder: |
+        1. Rinko route, day 3
+        2. Open the phone → Mail
+        3. The third mail in the list ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What you expected / 预期表现"
+      description: "Optional. 可选。"
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot or photo / 截图或照片"
+      description: |
+        Almost always necessary for display problems — please attach one if you can.
+        显示类问题几乎都需要图片，请尽量附上。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: sanity
+    attributes:
+      label: "Before submitting / 提交前确认"
+      options:
+        - label: "I am running the Japanese version of the game, title ID 00040000000F4E00 / 我运行的是日版本体（Title ID 00040000000F4E00）"
+          required: false
+        - label: "I deleted any previous version of the patch folder before installing this one / 安装前已删除旧版本补丁文件夹"
+          required: false
+        - label: "\"Enable game patching\" is enabled in the Luma3DS config (console only) / Luma3DS 已开启 Enable game patching（实机）"
+          required: false
